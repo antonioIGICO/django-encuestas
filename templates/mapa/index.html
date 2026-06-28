@@ -1,0 +1,85 @@
+{% extends 'base.html'%}
+
+{% block title %} Mapa {% endblock title %}
+
+{% block content %}  
+
+<div class="">
+    <div class="card m-0">
+<div class="row">
+        <div class="col-10 me-0 p-1">
+            <div id="map" style="height:850px"></div>
+        </div>
+        <div class="col-2 ms-0 p-0">
+            <div class="card p-0">
+                <div class="card-body">
+                    <div class="text-center">
+                        <div class="accordion m-0 p-0" id="accordionExample">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                    CAPAS
+                                </button>
+                                </h2>
+                                <div id="collapseOne" class="accordion-collapse collapse show" >
+                                    <div class="accordion-body m-1 p-1">
+                                        <div class="d-flex justify-content-bettween gap-2">
+                                            <div>
+                                                <input type="checkbox" id="lyrAlcaldias" checked>
+                                            </div>
+                                            <div>Alcaldias</div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                   Capas base
+                                </button>
+                                </h2>
+                                <div id="collapseTwo" class="accordion-collapse collapse show" >
+                                    <div class="accordion-body m-1 p-1">
+                                        <div id="mapasBase" class="row">
+
+                                            <div class="w-100 mt-3">
+                                                <button id="satellite" class="btn btn-outline-success w-100">
+                                                    Mapa Satelital
+                                                </button>
+                                            </div>
+
+                                            <div class="w-100 mt-3">
+                                                <button id="osmHOT" class="btn btn-outline-info w-100">
+                                                    Mapa Calles
+                                                </button>
+                                            </div>
+
+                                            <div class="w-100 mt-3">
+                                                <button id="openTopoMap" class="btn btn-outline-primary w-100">
+                                                    Mapa Topográfico
+                                                </button>
+                                            </div>
+
+                                            <div class="w-100 mt-3">
+                                                <button id="osm" class="btn btn-outline-success w-100">
+                                                    Mapa OpenStreetMap
+                                                </button>
+                                            </div>
+                                         
+                                    </div>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+    </div>
+    
+</div>
+
+{% endblock content %}

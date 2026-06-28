@@ -1,0 +1,83 @@
+{% extends 'base.html'%}
+
+{% block title %} Encuestas {% endblock title %}
+
+{% block content %}
+
+<div class="mx-auto">
+    <div class="card m-5">
+
+        <div class="text-center m-3">
+            <h2 class="car-title">{{ encuesta.question_text }}</h5>
+            <hr>
+        </div>
+
+        <div class="card-body">
+
+            <h3 class="car-title">Respuestas</h3>
+            <div class="d-flex justify-content-end">
+                <a href="{%  url 'encuestas:crear-opciones-encuesta' encuesta.id %}" class="btn btn-primary">
+                    <i class="bi bi-plus-circle-fill"></i>
+                    Crear
+                </a>
+            </div>
+            <hr>
+
+            {% if opciones %}
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th scope="col" class="text-end">Id</th>
+                        <th scope="col" class="text-end">Encuesta</th>
+                        <th scope="col" class="text-end">Acciones</th>
+                       
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for opcion in opciones %}
+                    <tr>
+                        <td class="text-end">
+                            {{ opcion.id }}
+                        </td>
+                        <td class="text-end">
+                            <a>{{ opcion.choice_text }}</a>
+                        </td>
+                        <td class="text-end">
+                            <a href="{% url 'encuestas:editar-opciones-encuesta' opcion.id %}"
+                                class="btn btn-success">
+                                <i class="bi bi-pencil-fill"></i>
+                                Editar
+                            </a>
+                        </td>
+                        <td class="text-end">
+                            <form
+                                method="post" action="{% url 'encuestas:eliminar-opciones-encuesta' opcion.id %}">
+                                {% csrf_token %}
+                                <button class="btn btn-danger" type="submit">
+                                    <i class="bi bi-card-checklist"></i>
+                                    Eliminar
+                                </button>
+                                
+                                </form>
+                        </td>
+
+                    </tr>
+
+                    {% endfor%}
+                </tbody>
+            </table>
+
+            {% else %}
+            <p>No existen encuestas disponibles</p>
+            {% endif %}
+
+            <div class="d-flex justify-content-end">
+                <a href="{% url 'encuestas:inicio' %}"
+                    class="btn btn-success">Volver</a>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock content %}

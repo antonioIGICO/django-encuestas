@@ -1,0 +1,71 @@
+{% extends 'base.html'%}
+
+{% block title %} Encuestas | listado {% endblock title %}
+
+{% block content %}
+
+<div class="d-flex justify-content-center">
+    <div class="col-8 mt-5">
+        <div class="card text-center">
+            <div class="card-header">
+                <h1>Encuestas</h1>
+            </div>
+            <div class="card-body">
+                <div class="d-flex justify-content-end">
+                    <a href="{% url 'encuestas:inicio' %}"
+                        class="btn btn-primary">
+                        <i class="bi bi-list-check"></i>
+                        
+                    </a>
+                </div>
+                <hr>
+                <div class="row">
+                    {% for encuesta in encuestas %}
+                    <div class="col-4 mb-3">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>
+                                    {{ encuesta.question_text}}
+                                </h3>
+
+                                <small>{{ encuesta.pub_date }}</small>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-group mb-3">
+
+                                    {% for resp in encuesta.choice_set.all %}
+
+                                    <li
+                                        class="list-group-item d-flex justify-content-between align-items-center">
+                                        {{ resp }}
+                                        <span
+                                            class="badge text-bg-dark rounded-pill">{{resp.votes}}</span>
+                                    </li>
+
+                                    {% empty %}
+
+                                    <div class="alert alert-danger" role="alert">
+                                        No hay respuestas asignadas
+                                    </div>
+                                    {% endfor %}
+
+                                </ul>
+                                <a
+                                    href="{% url 'encuestas:detalle' encuesta.id %}"
+                                    class="btn btn-warning w-100">
+                                    <i class="bi bi-hand-thumbs-up-fill"></i>
+                                    Votar
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endblock content %}

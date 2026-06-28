@@ -1,0 +1,44 @@
+{% extends 'base.html'%}
+{% load static %}
+
+{% block title %} Home {% endblock title %}
+
+{% block content %}  
+
+
+<div class="row">
+    <div class="col-3">
+
+        <div class="row m-5">
+            <div class="card">
+                <div class="card-body">
+                    <h3 class="card-title">Encuestas</h3>
+                    <div class="d-grid gap-2">
+                        <p class="text-justify">Encontraras información de encuestas con sus respectivas respuestas, podras votar por alguna de ellas.</p>
+                        <hr>
+                         <a href="{% url 'encuestas:listar' %}" class="btn btn-outline-success" role="button">Ir a</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row m-5">
+            <div class="card">
+                <div class="card-body">
+                    <h3 class="card-title">Mapa</h3>
+                     <div class="d-grid gap-2">
+                        <p class="text-justify">Podras consultar un mapa de las alcaldias de la Ciudad de México</p>
+                        <hr>
+                        <a href="{% url 'mapa:inicio' %}" class="btn btn-outline-success" role="button">Ir a</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+       
+    </div>
+    <div class="col-9">
+        <img src="{% static 'img/main.png' %}">
+    </div>
+</div>
+
+
+{% endblock content %}

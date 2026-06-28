@@ -1,0 +1,72 @@
+{% extends 'base.html'%}
+
+{% block title %} Encuestas {% endblock title %}
+
+{% block content %}
+
+<div class="mx-auto">
+    <div class="card m-5">
+        <div class="card-body">
+
+            <h2 class="car-title">Encuestas</h5>
+            <div class="d-flex justify-content-end">
+                <a href="{%  url 'encuestas:crear' %}" class="btn btn-primary">
+                    <i class="bi bi-plus-circle-fill"></i>
+                    Crear
+                </a>
+            </div>
+            <hr>
+
+            {% if latest_question_list %}
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th scope="col" class="text-end">Id</th>
+                        <th scope="col" class="text-end">Encuesta</th>
+                        <th scope="col" class="text-end">Acciones</th>
+                        <th scope="col" class="text-end">Respuestas</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for question in latest_question_list %}
+                    <tr>
+                        <td class="text-end">
+                            {{ question.id}}
+                        </td>
+                        <td class="text-end">
+                            <a>{{question.question_text}}</a>
+                        </td>
+                        <td class="text-end">
+                            <a href="{% url 'encuestas:editar' question.id %}" class="btn btn-success">
+                                <i class="bi bi-pencil-fill"></i>
+                                Editar
+                            </a>
+                        </td>
+                        <td class="text-end">
+                            <a  href="{% url 'encuestas:encuesta-opciones' question.id %}" class="btn btn-info">
+                                <i class="bi bi-card-checklist"></i>
+                                Respuestas
+                            </a>
+                        </td>
+                       
+
+                    </tr>
+
+                    {% endfor%}
+                </tbody>
+            </table>
+
+            {% else %}
+            <p>No existen encuestas disponibles</p>
+            {% endif %}
+
+            <div class="d-flex justify-content-end">
+                <a href="{% url 'encuestas:listar' %}"
+                    class="btn btn-success">Volver</a>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock content %}

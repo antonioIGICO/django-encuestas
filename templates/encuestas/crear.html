@@ -1,0 +1,33 @@
+{% extends 'base.html'%}
+
+{% block title %} Encuestas | crear {% endblock title %}
+
+{% block content %}
+
+<div class="d-flex justify-content-center">
+    <div class="col-8 mt-5">
+        <div class="card text-center">
+            <div class="card-header">
+                <h1>Crear encuesta</h1>
+            </div>
+            <div class="card-body">
+
+                <div>
+                    <form method="post" action="{% url 'encuestas:crear' %}">
+                        {% csrf_token %}
+                        {{ form.as_p }}
+                        <div class="d-flex justify-content-end gap-2 mt-3">
+                            <input class="btn btn-primary" type="submit"
+                                value="Crear">
+                            <a href="{% url 'encuestas:inicio' %}"
+                                class="btn btn-danger">Cancelar</a>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    {% endblock content %}
